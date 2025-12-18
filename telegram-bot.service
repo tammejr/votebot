@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram Voting Bot
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/home/botuser/telegram-vote-bot
+Environment="PATH=/home/botuser/telegram-vote-bot/venv/bin"
+ExecStart=/home/botuser/telegram-vote-bot/venv/bin/python /home/botuser/telegram-vote-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
